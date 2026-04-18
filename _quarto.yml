@@ -1,0 +1,26 @@
+project:
+  type: website
+
+website:
+  title: "Figure Catalog"
+  description: "Scientific figures for talks, teaching, and papers"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Gallery
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/hakyimlab/web-figure-catalog
+
+format:
+  html:
+    theme: flatly
+    css: styles.css
+    code-fold: true
+    code-tools: true
+    toc: false
+
+
+

@@ -1,0 +1,42 @@
+---
+title: "About"
+---
+
+A personal catalog of scientific figures for use in talks, lectures, and papers.
+Research focus: statistical genetics, GWAS, high-dimensional genomic data, complex disease.
+
+## How to use
+
+Browse the gallery and filter by category. Each entry shows the figure, its source,
+and the code used to generate it (click **Code** to expand).
+
+## Categories
+
+| Category | Description |
+|---|---|
+| `single-cell` | Single-cell sequencing methods and results |
+| `gwas` | GWAS results, QQ plots, Manhattan plots |
+| `ld` | Linkage disequilibrium, haplotype structure |
+| `method` | Statistical / computational method diagrams |
+| `teaching` | Figures used in lectures |
+| `timeline` | Historical or conceptual timelines |
+| `biology` | Biological pathway or mechanism figures |
+
+## Adding a new figure
+
+Create a file in `entries/` following this template:
+
+```markdown
+---
+title: "Figure title"
+date: YYYY-MM-DD
+categories: [gwas, teaching]
+image: ../images/your-figure.png
+description: "One-sentence description"
+source: "Author et al., Year, Journal"
+---
+
+**Source:** Author et al., Year, *Journal*
+
+[code block that generates the figure]
+```

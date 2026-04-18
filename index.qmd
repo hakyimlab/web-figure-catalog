@@ -1,0 +1,13 @@
+---
+title: "Figure Catalog"
+listing:
+  contents: entries
+  type: grid
+  image-height: 220px
+  categories: true
+  sort: "date desc"
+  fields: [image, title, date, categories, description]
+  filter-ui: true
+  sort-ui: true
+page-layout: full
+---

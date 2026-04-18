@@ -1,0 +1,104 @@
+digraph SingleCellTimeline {
+    graph [
+        label="Single Cell Sequencing Technologies"
+        labelloc=t
+        fontsize=22
+        fontname="Helvetica-Bold"
+        layout=neato
+        bgcolor="white"
+        size="18,9!"
+        overlap=false
+        splines=true
+    ]
+
+    node [fontname="Helvetica", fontsize=8, margin="0.07,0.05"]
+
+    // ===== TIMELINE SPINE: red milestone circles =====
+    node [shape=circle, style=filled, fillcolor="#e05050", color="#cc3333",
+          width=0.28, height=0.28, label="", fixedsize=true, penwidth=2]
+    ms2005 [pos="1.0,4.0!"]
+    ms2009 [pos="3.0,4.0!"]
+    ms2012 [pos="6.2,4.0!"]
+    ms2014 [pos="13.2,4.0!"]
+
+    // White minor circles
+    node [shape=circle, style=filled, fillcolor="white", color="#5aaccc",
+          width=0.18, height=0.18, label="", fixedsize=true, penwidth=1.5]
+    p2011  [pos="4.8,4.0!"]
+    p2013a [pos="7.8,4.0!"]
+    p2013b [pos="9.0,4.0!"]
+    p2013c [pos="10.2,4.0!"]
+    p2013d [pos="11.4,4.0!"]
+    p2014a [pos="12.2,4.0!"]
+    p2014b [pos="14.5,4.0!"]
+
+    // Timeline horizontal line
+    edge [color="#5aaccc", penwidth=3, arrowhead=none]
+    ms2005 -> ms2009 -> p2011 -> ms2012 -> p2013a -> p2013b -> p2013c -> p2013d -> p2014a -> ms2014 -> p2014b
+
+    // Arrow at end
+    tl_end [pos="15.8,4.0!", shape=none, label=""]
+    p2014b -> tl_end [color="#5aaccc", penwidth=3, arrowhead=normal, arrowsize=1.3]
+
+    // ===== YEAR LABELS =====
+    node [shape=none, fontsize=12, fontname="Helvetica-Bold", style="", width=0.5, height=0.3]
+    yr2005 [pos="1.0,3.2!",  label="2005"]
+    yr2009 [pos="3.0,3.2!",  label="2009"]
+    yr2011 [pos="4.8,3.2!",  label="2011"]
+    yr2012 [pos="6.2,3.2!",  label="2012"]
+    yr2013 [pos="9.0,3.2!",  label="2013"]
+    yr2014 [pos="13.2,3.2!", label="2014"]
+
+    // ===== EVENT BOXES =====
+    node [shape=box, style="rounded,filled", fillcolor="#d8eef8",
+          color="#5aaccc", fontsize=8, fontname="Helvetica", penwidth=1.5,
+          width=1.2, height=0.8]
+
+    // ---- TOP EVENTS (above timeline) ----
+    t_ngs   [pos="1.0,6.5!",  label="Development of\nNext Generation\nSequencing\nPlatforms"]
+    t_navin [pos="3.0,6.8!",  label="First DNA Genome\nSequencing of\nSingle Human Cells\n(Navin et al.)",
+             fontcolor="#1a5f8a", fontname="Helvetica-Bold"]
+    t_exome [pos="4.8,6.5!",  label="Exome\nSingle Cell DNA\nSequencing\n(Xu et al., Hou et al.)",
+             fontcolor="#1a5f8a", fontname="Helvetica-Bold"]
+    t_neur  [pos="6.2,6.5!",  label="DNA SCS of\nNeurons\n(Evrony et al.)"]
+    t_malb  [pos="7.8,6.8!",  label="MALBAC DNA\nSCS Method\n(Zong et al.,\nLu et al.)"]
+    t_microb[pos="9.0,7.1!",  label="Microbial\nTree of Life\nDNA SCS\n(Rinke et al.)"]
+    t_epi   [pos="10.2,6.8!", label="First SCS\nof Epigenomes\n(Nagano et al.)"]
+    t_ooc   [pos="11.4,6.5!", label="DNA SCS of\nHuman Oocytes\n(Hou et al.)"]
+    t_umi   [pos="12.5,6.8!", label="RNA SCS\nusing Unique\nMolecular\nIndexes\n(Islam et al.)"]
+    t_org   [pos="14.5,6.8!", label="Organ\nlineage tracing\n(Truetlein et al.)",
+             fontcolor="#1a5f8a", fontname="Helvetica-Bold"]
+
+    // ---- BOTTOM EVENTS (below timeline) ----
+    b_tang  [pos="1.0,1.4!",  label="First RNA\nTranscriptome\nSequencing of a\nMammalian Cell\n(Tang et al.)"]
+    b_sperm [pos="5.5,1.4!",  label="DNA SCS of\nSperm Cells\n(Wang et al.)"]
+    b_ctc1  [pos="7.2,1.0!",  label="RNA SCS of CTCs\nusing\nTemplate-Switching\n(Ramskold et al.)",
+             fontcolor="#007070", fontname="Helvetica-Bold"]
+    b_imm   [pos="8.6,1.4!",  label="RNA SCS of\nImmune Cells\n(Shalek et al.)"]
+    b_mos   [pos="9.8,1.4!",  label="DNA SCS\nTissue\nMosaicism\n(McConell et al.)"]
+    b_ctc2  [pos="11.0,1.4!", label="DNA SCS\nof CTCs\n(Ni et al.)"]
+    b_situ  [pos="12.4,1.4!", label="In Situ\nRNA SCS\nin Tissues\n(Lee et al.)"]
+    b_g2m   [pos="14.5,1.4!", label="G2/M DNA SCS\nof Breast Tumors\n(Wang et al.)",
+             fontcolor="#1a5f8a", fontname="Helvetica-Bold"]
+
+    // ===== CONNECTOR LINES =====
+    edge [arrowhead=none, color="gray55", penwidth=1.0]
+    ms2005 -> t_ngs
+    ms2005 -> b_tang
+    ms2009 -> t_navin
+    p2011  -> t_exome
+    ms2012 -> t_neur
+    ms2012 -> b_sperm
+    p2013a -> t_malb
+    p2013a -> b_ctc1
+    p2013b -> t_microb
+    p2013b -> b_imm
+    p2013c -> t_epi
+    p2013c -> b_mos
+    p2013d -> t_ooc
+    p2013d -> b_ctc2
+    p2014a -> t_umi
+    p2014a -> b_situ
+    p2014b -> t_org
+    p2014b -> b_g2m
+}
